@@ -9,6 +9,7 @@ app.get("/", (req, res) => {
 });
 
 app.post("/ask", async (req, res) => {
+  console.log("Hit /ask", req.body);
   const auth = req.headers["x-api-key"];
   if (!process.env.MC_SECRET || auth !== process.env.MC_SECRET) {
     return res.status(401).json({ error: "Unauthorized" });
@@ -42,7 +43,7 @@ Always respond with ONLY a valid JSON object matching this exact schema:
         Authorization: `Bearer ${process.env.LLM_API_KEY}`,
       },
       body: JSON.stringify({
-        model: "gpt-4o-mini",
+        model: "deepseek-flash",
         max_tokens: 150,
         response_format: { type: "json_object" },
         messages: [
@@ -59,6 +60,7 @@ Always respond with ONLY a valid JSON object matching this exact schema:
 
     if (!llmRes.ok) {
       const errText = await llmRes.text();
+      console.log("LLM error:", errText);
       return res.status(502).json({ error: "LLM upstream error", detail: errText });
     }
 

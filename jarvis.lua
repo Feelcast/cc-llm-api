@@ -1,5 +1,5 @@
-local url = "https://YOUR-PROJECT.vercel.app/api/ask"
-local secret = "YOUR_MC_SECRET"
+local url = "https://cc-llm-api.onrender.com/ask"
+local secret = "redstone"
 
 write("Ask AI: ")
 local prompt = read()
