@@ -36,14 +36,14 @@ Always respond with ONLY a valid JSON object matching this exact schema:
 `;
 
   try {
-    const llmRes = await fetch("https://api.deepseek.com/chat/completions", {
+    const llmRes = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${process.env.LLM_API_KEY}`,
       },
       body: JSON.stringify({
-        model: "deepseek-flash",
+        model: "gemini-2.5-flash",
         max_tokens: 150,
         response_format: { type: "json_object" },
         messages: [
