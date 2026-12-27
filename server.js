@@ -36,37 +36,47 @@ Always respond with ONLY a valid JSON object matching this exact schema:
 `;
 
   try {
-    const llmRes = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-goog-api-key": process.env.LLM_API_KEY,
-      },
-      body: JSON.stringify({
-        model: "gemini-2.5-flash",
-        max_tokens: 150,
-        response_format: { type: "json_object" },
-        messages: [
-          { role: "system", content: systemMsg },
+    const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
+
+const llmRes = await fetch(url, {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+    "x-goog-api-key": process.env.GEMINI_API_KEY, // or process.env.LLM_API_KEY
+  },
+  body: JSON.stringify({
+    systemInstruction: {
+      parts: [{ text: systemMsg }],
+    },
+    contents: [
+      {
+        role: "user",
+        parts: [
           {
-            role: "user",
-            content: context
+            text: context
               ? `Context:\n${JSON.stringify(context)}\n\nCommand: ${prompt}`
               : prompt,
           },
         ],
-      }),
-    });
+      },
+    ],
+    generationConfig: {
+      responseMimeType: "application/json",
+      maxOutputTokens: 150,
+    },
+  }),
+});
 
-    if (!llmRes.ok) {
-      const errText = await llmRes.text();
-      console.log("LLM error:", errText);
-      return res.status(502).json({ error: "LLM upstream error", detail: errText });
-    }
+if (!llmRes.ok) {
+  const errText = await llmRes.text();
+  console.log("Gemini error:", errText);
+  return res.status(502).json({ error: "LLM upstream error", detail: errText });
+}
 
-    const data = await llmRes.json();
-    const parsed = JSON.parse(data.choices[0].message.content);
-    return res.status(200).json(parsed);
+const data = await llmRes.json();
+const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+const parsed = JSON.parse(rawText);
+return res.status(200).json(parsed);
   } catch (err) {
     return res.status(500).json({ error: "Server error", detail: err.message });
   }
