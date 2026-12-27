@@ -40,7 +40,7 @@ Always respond with ONLY a valid JSON object matching this exact schema:
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${process.env.LLM_API_KEY}`,
+        "x-goog-api-key": process.env.LLM_API_KEY,
       },
       body: JSON.stringify({
         model: "gemini-2.5-flash",
