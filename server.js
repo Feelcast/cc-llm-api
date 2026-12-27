@@ -42,7 +42,7 @@ const llmRes = await fetch(url, {
   method: "POST",
   headers: {
     "Content-Type": "application/json",
-    "x-goog-api-key": process.env.GEMINI_API_KEY, // or process.env.LLM_API_KEY
+    "x-goog-api-key": process.env.LLM_API_KEY, // or process.env.LLM_API_KEY
   },
   body: JSON.stringify({
     systemInstruction: {
