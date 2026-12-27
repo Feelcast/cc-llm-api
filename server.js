@@ -36,7 +36,7 @@ Always respond with ONLY a valid JSON object matching this exact schema:
 `;
 
   try {
-    const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
+    const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent";
 
 const llmRes = await fetch(url, {
   method: "POST",
